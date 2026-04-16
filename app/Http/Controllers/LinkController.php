@@ -10,10 +10,16 @@ class LinkController extends Controller
 {
     public function store(Request $request)
     {
+        $url = trim($request->original_url);
+
+        if (!str_starts_with($url, 'http://') && !str_starts_with($url, 'https://')) {
+            $url = 'https://' . $url;
+        }
+
         $code = Str::random(6);
 
         $link = Link::create([
-            'original_url' => $request->original_url,
+            'original_url' => $url,
             'short_code' => $code
         ]);
 

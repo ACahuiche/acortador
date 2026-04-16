@@ -165,6 +165,7 @@
                 </div>
                 <form method="POST" action="/shorten"
                     class="relative flex flex-col md:flex-row gap-4 p-3 bg-surface-container-highest/60 backdrop-blur-2xl rounded-[1.5rem] border border-outline-variant/30">
+                    @csrf
                     <div class="flex-grow flex items-center px-4 gap-3">
                         <span class="material-symbols-outlined text-secondary/60" style="">link</span>
                         <input name="original_url"
